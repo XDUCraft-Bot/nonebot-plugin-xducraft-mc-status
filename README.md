@@ -6,7 +6,7 @@
 
 单独安装本插件与 Core 即可使用，管理面板为可选组件。若不使用 Web 管理面板，也可以通过 Python 代码完成配置激活。
 
-运行整套机器人请看 [FlyingPig278/XDUCraft-bot](https://github.com/FlyingPig278/XDUCraft-bot)。
+运行整套机器人请看 [XDUCraft-Bot/XDUCraft-bot](https://github.com/XDUCraft-Bot/XDUCraft-bot)。
 
 ## 安装与加载
 
@@ -17,11 +17,11 @@
 在现有的 NoneBot 2.4.x 环境中，先安装 Core 核心包，再安装本插件。推荐同时安装管理面板插件以便在浏览器中配置服务器列表（管理面板运行不需要 Node.js）：
 
 ```bash
-pip install "nonebot-plugin-xducraft-core[onebot] @ git+https://github.com/FlyingPig278/nonebot-plugin-xducraft-core.git@v0.3.0"
-pip install "nonebot-plugin-xducraft-mc-status @ git+https://github.com/FlyingPig278/nonebot-plugin-xducraft-mc-status.git@f8654908344e647750c36a648ac2a13b4ff83af0"
+pip install "nonebot-plugin-xducraft-core[onebot] @ git+https://github.com/XDUCraft-Bot/nonebot-plugin-xducraft-core.git@v0.3.0"
+pip install "nonebot-plugin-xducraft-mc-status @ git+https://github.com/XDUCraft-Bot/nonebot-plugin-xducraft-mc-status.git@f8654908344e647750c36a648ac2a13b4ff83af0"
 
 # 可选：安装管理面板插件
-pip install "nonebot-plugin-xducraft-admin @ git+https://github.com/FlyingPig278/nonebot-plugin-xducraft-admin.git@v0.1.0"
+pip install "nonebot-plugin-xducraft-admin @ git+https://github.com/XDUCraft-Bot/nonebot-plugin-xducraft-admin.git@v0.1.0"
 ```
 
 ### 2. 配置插件加载
@@ -46,14 +46,14 @@ plugins = [
 
 方式一：使用 Web 管理面板（推荐）
 
-如果加载了 [nonebot-plugin-xducraft-admin](https://github.com/FlyingPig278/nonebot-plugin-xducraft-admin)，请参考其说明配置面板密码（操作系统环境变量 `WEB_ADMIN_PASSWORD`）并启动机器人，访问管理面板（默认地址 http://127.0.0.1:8765）：
+如果加载了 [nonebot-plugin-xducraft-admin](https://github.com/XDUCraft-Bot/nonebot-plugin-xducraft-admin)，请参考其说明配置面板密码（操作系统环境变量 `WEB_ADMIN_PASSWORD`）并启动机器人，访问管理面板（默认地址 http://127.0.0.1:8765）：
 1. 在“插件”页面开启“MC 服务器状态”全局开关。
 2. 在“群聊”页面选择对应群，开启本群的“MC 服务器状态”插件开关。
 3. 点击该群的配置卡片，在服务器列表中添加服务器地址（例如 play.example.com）并保存。
 
 方式二：不使用 Web 管理面板
 
-如果不运行管理面板，请参考 Core 文档中的[不使用网页时启用插件](https://github.com/FlyingPig278/nonebot-plugin-xducraft-core#不使用网页时启用插件)。通过一次性脚本调用 Core 配置接口，同时开启全局开关与目标群的插件开关。由于 Core 在前置检查中会拦截未在群中启用的插件消息，且未安装 Features 插件时不存在 `/功能` 命令，因此必须在 Core 中同时配置全局与群开关，配置完成后即可在群内使用。
+如果不运行管理面板，请参考 Core 文档中的[不使用网页时启用插件](https://github.com/XDUCraft-Bot/nonebot-plugin-xducraft-core#不使用网页时启用插件)。通过一次性脚本调用 Core 配置接口，同时开启全局开关与目标群的插件开关。由于 Core 在前置检查中会拦截未在群中启用的插件消息，且未安装 Features 插件时不存在 `/功能` 命令，因此必须在 Core 中同时配置全局与群开关，配置完成后即可在群内使用。
 
 ### 2. 发起查询
 
@@ -118,7 +118,7 @@ python scripts/preview_mc_texture.py cyan_glazed_terracotta --size 512
 克隆本仓库后，可以在本地虚拟环境中安装开发依赖并运行测试：
 
 ```bash
-pip install "nonebot-plugin-xducraft-core[onebot] @ git+https://github.com/FlyingPig278/nonebot-plugin-xducraft-core.git@v0.3.0"
+pip install "nonebot-plugin-xducraft-core[onebot] @ git+https://github.com/XDUCraft-Bot/nonebot-plugin-xducraft-core.git@v0.3.0"
 pip install -e ".[dev]"
 pytest
 python -m build
